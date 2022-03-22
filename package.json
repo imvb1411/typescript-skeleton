@@ -4,13 +4,13 @@
   "description": "",
   "main": "dist/src/index.js",
   "scripts": {
-    "start": "tsc && nodemon dist/index.js",
+    "start": "node init && tsc && nodemon dist/index.js",
     "copy-dependency-injection-files": "copyfiles -u 1 ./src/dependency-injection/**/*.yaml dist/src/",
     "copy-firebase-key": "copyfiles -u 1 ./src/modules/messages/infrastructure/messaging/firebase/firebaseAccountKey.json dist/src/",
     "copy-queries": "copyfiles -u 1 ./src/modules/**/*.sql dist/src/",
     "copy-files": "npm run copy-dependency-injection-files && npm run copy-firebase-key && npm run copy-queries",
     "clean": "rimraf dist/",
-    "build": "npm run clean && tsc --project ./ && npm run copy-files",
+    "build": "node init && npm run clean && tsc --project ./ && npm run copy-files",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "imvb14@gmail.com",
@@ -28,6 +28,7 @@
     "moment": "^2.29.1",
     "mysql2": "^2.3.0",
     "node-dependency-injection": "^2.7.1",
+    "node-fetch": "^3.3.2",
     "nodemon": "^2.0.12",
     "ts-mapper": "^1.2.4",
     "typescript": "^4.3.5",
